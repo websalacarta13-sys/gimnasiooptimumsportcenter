@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Optimum Sport Center | Ürgüp'ün En İyi Spor Salonu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800;900&family=Oswald:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --neon-green: #ccff00;
+            --dark-bg: #0a0a0a;
+            --card-bg: #111111;
+            --accent: #ff3366;
+            --text-light: #f5f5f5;
+            --text-gray: #888888;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Loader */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loader-text {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            letter-spacing: 5px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.05); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+
+        nav.scrolled {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 5%;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--neon-green);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .logo span {
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--neon-green);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            animation: zoomSlow 20s infinite alternate;
+        }
+
+        @keyframes zoomSlow {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--neon-green);
+            color: black;
+            padding: 8px 20px;
+            font-weight: 800;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            transform: skew(-10deg);
+        }
+
+        .hero h1 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 .highlight {
+            color: var(--neon-green);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--neon-green);
+            color: black;
+            transform: skew(-10deg);
+        }
+
+        .btn-primary:hover {
+            background: white;
+            transform: skew(-10deg) translateY(-3px);
+            box-shadow: 0 10px 30px rgba(204, 255, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            transform: skew(-10deg);
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: black;
+            transform: skew(-10deg) translateY(-3px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-20px); }
+            60% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            background: var(--card-bg);
+            padding: 40px 5%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            border-top: 1px solid #222;
+            border-bottom: 1px solid #222;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .stat-number {
+            font-family: 'Oswald', sans-serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--neon-green);
+        }
+
+        .stat-label {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 5px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 span {
+            color: var(--neon-green);
+        }
+
+        .section-header p {
+            color: var(--text-gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .divider {
+            width: 60px;
+            height: 4px;
+            background: var(--neon-green);
+            margin: 20px auto;
+        }
+
+        /* About Section */
+        .about {
+            background: linear-gradient(to right, var(--dark-bg) 50%, var(--card-bg) 50%);
+        }
+
+        .about-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-features {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .about-features li {
+            padding: 10px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text-light);
+        }
+
+        .about-features i {
+            color: var(--neon-green);
+            font-size: 1.2rem;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--neon-green);
+            border-radius: 10px;
+            z-index: -1;
+        }
+
+        /* Services Grid */
+        .services {
+            background: var(--dark-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #222;
+            position: relative;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(204, 255, 0, 0.1);
+            border-color: var(--neon-green);
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--neon-green);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-img {
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .service-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .service-card:hover .service-img img {
+            transform: scale(1.1);
+        }
+
+        .service-content {
+            padding: 30px;
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: -60px;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 5px 20px rgba(204, 255, 0, 0.3);
+        }
+
+        .service-icon i {
+            font-size: 1.5rem;
+            color: black;
+        }
+
+        .service-content h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        .service-content p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Gallery */
+        .gallery {
+            background: var(--card-bg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            height: 300px;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            transform: translateY(100%);
+            transition: transform 0.3s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-overlay h4 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            color: var(--neon-green);
+        }
+
+        /* Reviews */
+        .reviews {
+            background: var(--dark-bg);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid #222;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .review-card:hover {
+            border-color: var(--neon-green);
+            transform: translateY(-5px);
+        }
+
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 30px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 4rem;
+            color: var(--neon-green);
+            opacity: 0.3;
+            line-height: 1;
+        }
+
+        .review-stars {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .review-text {
+            color: var(--text-gray);
+            line-height: 1.8;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: black;
+        }
+
+        .reviewer-info h4 {
+            font-size: 1rem;
+            margin-bottom: 3px;
+        }
+
+        .reviewer-info span {
+            color: var(--text-gray);
+            font-size: 0.85rem;
+        }
+
+        /* Location */
+        .location {
+            background: var(--card-bg);
+            padding: 0;
+        }
+
+        .location-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 600px;
+        }
+
+        .location-info {
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .location-info h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
+
+        .location-info h2 span {
+            color: var(--neon-green);
+        }
+
+        .location-details {
+            margin-bottom: 40px;
+        }
+
+        .location-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .location-item i {
+            font-size: 1.5rem;
+            color: var(--neon-green);
+            margin-top: 5px;
+        }
+
+        .location-item div h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+
+        .location-item div p {
+            color: var(--text-gray);
+            line-height: 1.6;
+        }
+
+        .location-map {
+            width: 100%;
+            height: 100%;
+            min-height: 500px;
+        }
+
+        .location-map iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            filter: grayscale(0.8) invert(0.9);
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, rgba(204,255,0,0.1), rgba(255,51,102,0.1));
+            text-align: center;
+            padding: 120px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(204,255,0,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .cta p {
+            color: var(--text-gray);
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+        }
+
+        /* Footer */
+        footer {
+            background: #050505;
+            padding: 60px 5% 30px;
+            border-top: 1px solid #222;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: var(--neon-green);
+        }
+
+        .footer-section p, .footer-section a {
+            color: var(--text-gray);
+            text-decoration: none;
+            line-height: 2;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--neon-green);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            border: 1px solid #333;
+        }
+
+        .social-links a:hover {
+            background: var(--neon-green);
+            color: black;
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #222;
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 968px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .about-container {
+                grid-template-columns: 1fr;
+                background: var(--dark-bg);
+            }
+            
+            .about {
+                background: var(--dark-bg);
+            }
+            
+            .location-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .location-info {
+                padding: 60px 5%;
+            }
+            
+            .location-map {
+                min-height: 400px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            section {
+                padding: 60px 5%;
+            }
+        }
+
+        /* Mobile Menu Overlay */
+        .mobile-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 999;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .mobile-overlay.active {
+            display: flex;
+        }
+
+        .mobile-overlay a {
+            color: white;
+            text-decoration: none;
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        .mobile-overlay a:hover {
+            color: var(--neon-green);
+        }
+
+        .close-menu {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2rem;
+            color: white;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">OPTIMUM SPORT CENTER</div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-overlay" id="mobileOverlay">
+        <div class="close-menu" onclick="toggleMenu()"><i class="fas fa-times"></i></div>
+        <a href="#hakkimizda" onclick="toggleMenu()">Hakkımızda</a>
+        <a href="#hizmetler" onclick="toggleMenu()">Hizmetler</a>
+        <a href="#galeri" onclick="toggleMenu()">Galeri</a>
+        <a href="#yorumlar" onclick="toggleMenu()">Yorumlar</a>
+        <a href="#iletisim" onclick="toggleMenu()">İletişim</a>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">Optimum <span>Sport Center</span></div>
+        <ul class="nav-links">
+            <li><a href="#hakkimizda">Hakkımızda</a></li>
+            <li><a href="#hizmetler">Hizmetler</a></li>
+            <li><a href="#galeri">Galeri</a></li>
+            <li><a href="#yorumlar">Yorumlar</a></li>
+            <li><a href="#iletisim">İletişim</a></li>
+        </ul>
+        <div class="mobile-menu" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="anasayfa">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <div class="hero-badge">Ürgüp'ün En İyisi</div>
+            <h1>
+                SINIRLARINI<br>
+                <span class="highlight">AŞMAK</span><br>
+                İÇİN HAZIR MISIN?
+            </h1>
+            <p>Profesyonel eğitmenler, modern ekipmanlar ve kadınlara özel alanlarla Ürgüp'ün merkezinde sağlıklı yaşamın adresi.</p>
+            <div class="hero-buttons">
+                <a href="tel:+905539546318" class="btn btn-primary">Hemen Ara</a>
+                <a href="#hizmetler" class="btn btn-outline">Hizmetlerimiz</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down" style="color: var(--neon-green); font-size: 2rem;"></i>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+        <div class="stat-item fade-in">
+            <div class="stat-number">4.6</div>
+            <div class="stat-label">Yandex Puanı</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">7+</div>
+            <div class="stat-label">Branş</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">2019</div>
+            <div class="stat-label">Kuruluş Yılı</div>
+        </div>
+        <div class="stat-item fade-in">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Memnuniyet</div>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section class="about" id="hakkimizda">
+        <div class="about-container">
+            <div class="about-text fade-in">
+                <h3>Ürgüp'ün İlk ve Tek Kadınlara Özel Spor Merkezi</h3>
+                <p>Optimum Sport Center, Cumhuriyet Mahallesi Atatürk Bulvarı No:57/5 adresinde, alanında profesyonel antrenörler eşliğinde hizmet vermektedir. Kadın ve çocuklara yönelik özel alanlarımızla, her yaş ve seviyeden bireyin sağlıklı yaşam hedeflerine ulaşmasını destekliyoruz.</p>
+                <p>"Yeni Bir Başlangıç İçin Geç Kalmış Sayılmazsınız!"</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Profesyonel Sertifikalı Antrenörler</li>
+                    <li><i class="fas fa-check-circle"></i> Modern ve Hijyenik Ortam</li>
+                    <li><i class="fas fa-check-circle"></i> Kadınlara Özel Dersler</li>
+                    <li><i class="fas fa-check-circle"></i> Çocuklara Özel Programlar</li>
+                    <li><i class="fas fa-check-circle"></i> Kişiye Özel Beslenme Programları</li>
+                </ul>
+            </div>
+            <div class="about-image fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/hips.hearstapps.com/28b4aa2e28abe622e50ddb7b109471cd3afb16c4.jpg" alt="Optimum Sport Center Pilates">
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="hizmetler">
+        <div class="section-header fade-in">
+            <h2>Hizmetlerimiz <span>& Branşlar</span></h2>
+            <div class="divider"></div>
+            <p>Her seviyeye uygun, profesyonel eğitmenler eşliğinde sunduğumuz spor branşları</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/ba796a656b05c0d909fbc5559eb317b87ba8372d.jpg" alt="Fitness">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-dumbbell"></i></div>
+                    <h3>Fitness & Kuvvet</h3>
+                    <p>Modern kardiyo ve ağırlık ekipmanlarıyla güçlenin. Başlangıç ve ileri seviye programları.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://kimi-web-img.moonshot.cn/img/media.istockphoto.com/c8779065d3101ae57845758eeee70135990cc5dc.jpg" alt="Reformer Pilates">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-spa"></i></div>
+                    <h3>Reformer Pilates</h3>
+                    <p>Profesyonel reformer cihazlarıyla esneklik, denge ve core gücü çalışmaları.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Yoga">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-om"></i></div>
+                    <h3>Yoga</h3>
+                    <p>Zihin ve beden bütünlüğü. Stres azaltma, esneklik ve nefes teknikleri.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1524594152303-9fd13543fe6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Zumba">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-music"></i></div>
+                    <h3>Zumba</h3>
+                    <p>Eğlenceli Latin ritimleriyle kalori yakın. Dans ederken formda kalın!</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Bale">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-child"></i></div>
+                    <h3>Bale & Cimnastik</h3>
+                    <p>Çocuklara özel bale ve cimnastik dersleri. Disiplin, zarafet ve motor gelişim.</p>
+                </div>
+            </div>
+
+            <div class="service-card fade-in">
+                <div class="service-img">
+                    <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Diyetisyen">
+                </div>
+                <div class="service-content">
+                    <div class="service-icon"><i class="fas fa-apple-alt"></i></div>
+                    <h3>Diyetisyen</h3>
+                    <p>Kişiye özel beslenme programları. Hedeflerinize ulaşmak için profesyonel destek.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery" id="galeri">
+        <div class="section-header fade-in">
+            <h2>Salon <span>Galerisi</span></h2>
+            <div class="divider"></div>
+            <p>Modern, geniş ve hijyenik spor ortamımızdan kareler</p>
+        </div>
+        
+        <div class="gallery-grid">
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/livefit.com/ac3322eb80b3398818d353334316b6140dc6718a.png" alt="Spor Salonu">
+                <div class="gallery-overlay">
+                    <h4>Modern Kardiyo Alanı</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/wrightequipment.com/2f511cdb0e6c8d2e12800b901079d6ef1fb2c4ff.webp" alt="Fitness Ekipmanları">
+                <div class="gallery-overlay">
+                    <h4>Ağırlık ve Kuvvet Bölümü</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/c8.alamy.com/cbfb6d86cdb1aaf2ff9befa4d0d54496cc5353aa.jpg" alt="Spor Salonu İç Mekan">
+                <div class="gallery-overlay">
+                    <h4>Profesyonel Ekipmanlar</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.yogasenses.co/d653e75f08eb3a2092d0ba152eea2be3e3d993d6.webp" alt="Pilates Dersi">
+                <div class="gallery-overlay">
+                    <h4>Pilates Stüdyosu</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/semprose.com.au/5a8b9520fa7125bedc8614e2945387be9f059bcc.jpg" alt="Reformer Pilates">
+                <div class="gallery-overlay">
+                    <h4>Reformer Dersleri</h4>
+                </div>
+            </div>
+            <div class="gallery-item fade-in">
+                <img src="https://kimi-web-img.moonshot.cn/img/www.shutterstock.com/820573157fb8b4fc4aef66ec91175e5f372e8652.jpg" alt="Fitness Salonu">
+                <div class="gallery-overlay">
+                    <h4>Geniş ve Ferah Mekan</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews" id="yorumlar">
+        <div class="section-header fade-in">
+            <h2>Üye <span>Yorumları</span></h2>
+            <div class="divider"></div>
+            <p>Memnun üyelerimizin deneyimleri</p>
+        </div>
+        
+        <div class="reviews-grid">
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">Dilara hanıma teşekkür ediyorum, memnuniyetle devam ediyorum. Salon çok temiz ve düzenli, ekipmanlar çok kaliteli.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">A</div>
+                    <div class="reviewer-info">
+                        <h4>Ayşe K.</h4>
+                        <span>Reformer Pilates Üyesi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="review-text">Kadınlara özel salon olması çok güzel. Antrenörler çok ilgili ve profesyonel. Kesinlikle tavsiye ederim!</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">S</div>
+                    <div class="reviewer-info">
+                        <h4>Selin Y.</h4>
+                        <span>Fitness Üyesi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-card fade-in">
+                <div class="review-stars">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="review-text">Çocuğum bale derslerine başladı, çok mutlu. Öğretmenleri çok sabırlı ve deneyimli. Harika bir ortam.</p>
+                <div class="reviewer">
+                    <div class="reviewer-avatar">M</div>
+                    <div class="reviewer-info">
+                        <h4>Mehmet T.</h4>
+                        <span>Bale Ebeveyni</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section class="location" id="iletisim">
+        <div class="location-container">
+            <div class="location-info fade-in">
+                <h2>Bizi <span>Ziyaret Edin</span></h2>
+                <div class="location-details">
+                    <div class="location-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>Adres</h4>
+                            <p>Cumhuriyet Mahallesi<br>Atatürk Bulvarı No:57/5<br>50400 Ürgüp/Nevşehir, Türkiye</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h4>Telefon</h4>
+                            <p><a href="tel:+905539546318" style="color: var(--text-gray); text-decoration: none;">+90 553 954 63 18</a></p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>Çalışma Saatleri</h4>
+                            <p>Hafta içi: 06:00 - 22:00<br>Hafta sonu: 08:00 - 20:00</p>
+                        </div>
+                    </div>
+                    <div class="location-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>E-posta</h4>
+                            <p>info@optimumsportcenter.com</p>
+                        </div>
+                    </div>
+                </div>
+                <a href="https://maps.google.com/?q=38.6431,34.9123" target="_blank" class="btn btn-primary" style="width: fit-content;">Google Maps'de Aç</a>
+            </div>
+            <div class="location-map">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3112.0!2d34.9123!3d38.6431!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDM4JzM1LjIiTiAzNMKwNTQnNDQuMyJF!5e0!3m2!1str!2str!4v1" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="cta-content fade-in">
+            <h2>Bugün Başla, <span style="color: var(--neon-green);">Yarın Farkı Gör!</span></h2>
+            <p>Ücretsiz deneme dersi için hemen arayın. İlk adımı atmak için en iyi zaman şimdi.</p>
+            <a href="tel:+905539546318" class="btn btn-primary" style="font-size: 1.1rem; padding: 18px 50px;">
+                <i class="fas fa-phone" style="margin-right: 10px;"></i> +90 553 954 63 18
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Optimum Sport Center</h3>
+                <p>Ürgüp'ün merkezinde, kadın ve çocuklara özel profesyonel spor merkezi. Sağlıklı yaşam için doğru adres.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h3>Hızlı Linkler</h3>
+                <p><a href="#hakkimizda">Hakkımızda</a></p>
+                <p><a href="#hizmetler">Hizmetler</a></p>
+                <p><a href="#galeri">Galeri</a></p>
+                <p><a href="#iletisim">İletişim</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>Branşlar</h3>
+                <p><a href="#">Fitness</a></p>
+                <p><a href="#">Reformer Pilates</a></p>
+                <p><a href="#">Yoga</a></p>
+                <p><a href="#">Zumba</a></p>
+                <p><a href="#">Bale & Cimnastik</a></p>
+            </div>
+            <div class="footer-section">
+                <h3>İletişim</h3>
+                <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Atatürk Blv. No:57/5, Ürgüp</p>
+                <p><i class="fas fa-phone" style="margin-right: 10px;"></i> +90 553 954 63 18</p>
+                <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> info@optimumsportcenter.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p> 2024 Optimum Sport Center. Tüm hakları saklıdır.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.getElementById('mobileOverlay').classList.toggle('active');
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Parallax effect for hero
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const heroBg = document.querySelector('.hero-bg');
+            if (heroBg) {
+                heroBg.style.transform = `translateY(${scrolled * 0.5}px) scale(${1 + scrolled * 0.0005})`;
+            }
+        });
+    </script>
+</body>
+</html>
